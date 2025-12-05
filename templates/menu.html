@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Меню | Oderman{% endblock %}
+
+{% block content %}
+
+<h2 class="subtitle">Меню піцерії</h2>
+
+<!-- Панель сортування -->
+<div class="sort-panel">
+    <form method="get" action="/menu">
+        <label>Сортувати за ціною:</label>
+
+        <select name="sort" onchange="this.form.submit()">
+            <option value="none" {% if sort == 'none' %}selected{% endif %}>Без сортування</option>
+            <option value="asc" {% if sort == 'asc' %}selected{% endif %}>Зростання</option>
+            <option value="desc" {% if sort == 'desc' %}selected{% endif %}>Спадання</option>
+        </select>
+    </form>
+</div>
+
+<table>
+    <tr>
+        <th>Назва піци</th>
+        <th>Інгредієнти</th>
+        <th>Ціна</th>
+    </tr>
+
+    {% for pizza in pizzas %}
+    <tr>
+        <td>{{ pizza.name }}</td>
+        <td>{{ pizza.ingredients }}</td>
+        <td>{{ pizza.price }} грн</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
